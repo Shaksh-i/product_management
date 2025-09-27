@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Management</title>
+</head>
+<body>
+    <h1>Product Management System</h1>
+
+    <h2>Product List</h2>
+    <!-- Add New Product button -->
+    <a href="{% url 'add_product' %}">Add New Product</a>
+    <ul>
+        {% for product in products %}
+        <li>
+            <strong>{{ product.name }}</strong> - ${{ product.price }} <br>
+            {{ product.description }} <br>
+            <!-- Edit and Delete buttons -->
+            <a href="{% url 'edit_product' product.id %}">Edit</a> |
+            <a href="{% url 'delete_product' product.id %}">Delete</a>
+        </li>
+        {% empty %}
+        <li>No products available</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
